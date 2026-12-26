@@ -1,6 +1,6 @@
 ---
 import { site } from '@/config/site'
-import { instagramUrl, whatsappUrl } from '@/lib/links'
+import { instagramUrl, mapsUrl, whatsappUrl } from '@/lib/links'
 import FooterWordmark from './FooterWordmark.astro'
 
 const external = { target: '_blank', rel: 'noopener' }
@@ -10,11 +10,14 @@ const external = { target: '_blank', rel: 'noopener' }
   <div class="container columns">
     <div>
       <b>Onde</b>
-      <p>
+      <a
+        href={mapsUrl()}
+        {...external}
+      >
         CT {site.name}
         <br />
         {site.address}
-      </p>
+      </a>
     </div>
     <div>
       <b>Fale com a gente</b>
@@ -22,7 +25,7 @@ const external = { target: '_blank', rel: 'noopener' }
         href={whatsappUrl()}
         {...external}
       >
-        WhatsApp <span class="phone">{site.whatsapp.label}</span>
+        WhatsApp
       </a>
       {Object.values(site.instagram).map((handle) => (
         <a
@@ -85,10 +88,6 @@ const external = { target: '_blank', rel: 'noopener' }
 
   a:hover {
     color: var(--color-accent);
-  }
-
-  .phone {
-    white-space: nowrap;
   }
 
   @media (max-width: 800px) {
