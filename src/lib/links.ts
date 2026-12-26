@@ -6,8 +6,9 @@ export const instagramPostUrl = (handle: string, postId: string) =>
   `https://www.instagram.com/${handle}/p/${postId}/`
 
 export const mapsUrl = () => {
-  const query = encodeURIComponent(`CT ${site.name}, ${site.address}`)
-  return `https://www.google.com/maps/search/?api=1&query=${query}`
+  const { street, unit, district, city, zip } = site.address
+  const query = `${street}, ${unit} — bairro ${district}, ${city} (CEP ${zip})`
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }
 
 export const whatsappUrl = (message?: string) => {

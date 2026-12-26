@@ -3,6 +3,7 @@ import { site } from '@/config/site'
 import { instagramUrl, mapsUrl, whatsappUrl } from '@/lib/links'
 import FooterWordmark from './FooterWordmark.astro'
 
+const { address } = site
 const external = { target: '_blank', rel: 'noopener' }
 ---
 
@@ -16,7 +17,11 @@ const external = { target: '_blank', rel: 'noopener' }
       >
         CT {site.name}
         <br />
-        {site.address}
+        {address.street}, {address.unit}
+        <br />
+        {address.district}, {address.city}
+        <br />
+        CEP {address.zip}
       </a>
     </div>
     <div>

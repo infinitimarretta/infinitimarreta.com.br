@@ -3,7 +3,13 @@ export const site = {
   title: 'CT Infiniti Marretta | Centro de treinamento de lutas',
   description:
     'Boxe, jiu-jitsu, Kosen Judô, nogi e MMA no CT Infiniti Marretta. Disciplina, técnica e evolução constante. Agende sua aula experimental.',
-  address: 'Benjamin Constant, 1228/3',
+  address: {
+    street: 'Av. Benjamin Constant, 1228',
+    unit: 'Sala 3',
+    district: 'São João',
+    city: 'Porto Alegre - RS',
+    zip: '90550-001'
+  },
   whatsapp: { number: '5551984412425' },
   instagram: {
     gym: 'ct.infiniti.marretta',
