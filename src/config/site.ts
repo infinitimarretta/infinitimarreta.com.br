@@ -17,6 +17,6 @@ export const navigation = [
   { label: 'Horários', href: '/#horarios' },
   { label: 'Professores', href: '/#professores' },
   { label: 'Planos', href: '/#planos' },
-  { label: 'Mural', href: '/mural/' },
+  { label: 'Mural', href: '/#mural' },
   { label: 'Contato', href: '#contato' }
 ] as const
