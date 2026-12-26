@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'section'> {
+  /** `clear` deixa a cena 3D aparecer atrás do conteúdo. */
+  tone?: 'clear' | 'solid' | 'black' | 'bone' | 'accent'
+  /** Conteúdo de ponta a ponta, sem margem nem largura máxima. */
+  bleed?: boolean
+}
+
+const { tone = 'clear', bleed = false, class: className, ...attrs } = Astro.props
+---
+
+<section
+  class:list={['section', tone, { bleed }, className]}
+  {...attrs}
+>
+  {bleed ? (
+    <slot />
+  ) : (
+    <div class="container">
+      <slot />
+    </div>
+  )}
+</section>
+
+<style>
+  .section {
+    position: relative;
+    z-index: var(--layer-content);
+    /* Cada seção ajusta o respiro por --section-top e --section-bottom. */
+    padding: var(--section-top, var(--space-section)) var(--gutter)
+      var(--section-bottom, var(--space-section));
+  }
+
+  .bleed {
+    padding-inline: 0;
+  }
+
+  .solid {
+    background: var(--color-bg);
+  }
+
+  .black {
+    background: var(--color-black);
+  }
+
+  .accent {
+    background: var(--color-accent);
+  }
+
+  .bone {
+    --focus-color: #000;
+    --button-hover-bg: #000;
+    --button-hover-ink: #fff;
+
+    background: var(--color-bone);
+    color: var(--color-bg);
+  }
+</style>

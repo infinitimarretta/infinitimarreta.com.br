@@ -1,0 +1,40 @@
+---
+import Section from '@/components/ui/Section.astro'
+import { getPlans } from '@/lib/content'
+import PlanCard from './PlanCard.astro'
+
+const plans = await getPlans()
+---
+
+<Section
+  id="planos"
+  class="plans"
+>
+  <h2>Entre no ritmo</h2>
+  <div class="grid">
+    {plans.map(({ data }) => (
+      <PlanCard {...data} />
+    ))}
+  </div>
+  <p class="note">Valores e benefícios de exemplo, a confirmar com o CT.</p>
+</Section>
+
+<style>
+  :global(.plans) {
+    background: #0b090940;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+    margin-top: var(--space-heading);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+# Fonte única dos horários: a grade, os painéis e o pedido de aula saem daqui.
+# Dia sem aulas aparece como "Recover".
+- id: segunda
+  name: Segunda
+  weekday: 1
+  classes:
+    - time: '18:30'
+      modalities: [boxe]
+    - time: '19:30'
+      modalities: [jiu-jitsu]
+    - time: '20:30'
+      modalities: [kosen-judo]
+
+- id: terca
+  name: Terça
+  weekday: 2
+  classes:
+    - time: '18:30'
+      modalities: [boxe]
+    - time: '19:30'
+      modalities: [jiu-jitsu]
+    - time: '20:30'
+      modalities: [nogi]
+
+- id: quarta
+  name: Quarta
+  weekday: 3
+
+- id: quinta
+  name: Quinta
+  weekday: 4
+  classes:
+    - time: '18:30'
+      modalities: [boxe]
+    - time: '19:30'
+      modalities: [jiu-jitsu]
+    - time: '20:30'
+      modalities: [nogi]
+
+- id: sexta
+  name: Sexta
+  weekday: 5
+  note: Open Match
+  classes:
+    - time: '18:30'
+      modalities: [boxe]
+    - time: '19:30'
+      modalities: [jiu-jitsu]
+    - time: '20:30'
+      modalities: [nogi, mma]

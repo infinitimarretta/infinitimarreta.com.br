@@ -1,0 +1,79 @@
+---
+import Section from '@/components/ui/Section.astro'
+import { site } from '@/config/site'
+import { instagramPostUrl } from '@/lib/links'
+
+const lines = ['Se é', 'suportável,', 'suporte!']
+---
+
+<Section
+  class="slogan"
+  tone="accent"
+  bleed
+  aria-label={lines.join(' ')}
+>
+  <p aria-hidden="true">
+    {lines.map((line, index) => (
+      <span data-drift={index % 2 ? 1 : -1}>{line}</span>
+    ))}
+  </p>
+  <a
+    target="_blank"
+    rel="noopener"
+    href={instagramPostUrl(site.instagram.thoughts, 'DHPg3c7tUwZ')}
+  >
+    MRRTT, no @{site.instagram.thoughts}
+  </a>
+</Section>
+
+<script>
+  import { onScrollFrame, prefersReducedMotion } from '@/scripts/motion'
+
+  const slogan = document.querySelector<HTMLElement>('.slogan')!
+  const lines = [...slogan.querySelectorAll<HTMLElement>('[data-drift]')]
+
+  // Cada linha cruza a tela no sentido contrário ao da anterior.
+  onScrollFrame(() => {
+    const { top, height } = slogan.getBoundingClientRect()
+    const progress = (top + height / 2 - innerHeight / 2) / innerHeight
+
+    for (const line of lines) {
+      const centered = (innerWidth - line.offsetWidth) / 2
+      const drift = Number(line.dataset.drift) * progress * innerWidth * 0.42
+      line.style.transform = `translateX(${prefersReducedMotion ? 0 : centered + drift}px)`
+    }
+  })
+</script>
+
+<style>
+  :global(.slogan) {
+    --section-top: clamp(50px, 7vw, 110px);
+    --section-bottom: clamp(40px, 4.5vw, 70px);
+
+    overflow: hidden;
+  }
+
+  p {
+    font: 400 clamp(60px, min(18.4vw, 19.4vh), 400px) / 1.19 var(--font-impact);
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    word-spacing: -0.06em;
+  }
+
+  span {
+    display: block;
+    width: max-content;
+    will-change: transform;
+  }
+
+  span:nth-child(2) {
+    color: var(--color-bg);
+  }
+
+  a {
+    display: block;
+    padding: 26px var(--gutter) 0;
+    font: 700 17px/1.4 var(--font-mono);
+  }
+</style>

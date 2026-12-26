@@ -1,0 +1,77 @@
+---
+import ThoughtWall from '@/components/mural/ThoughtWall.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import Section from '@/components/ui/Section.astro'
+import { site } from '@/config/site'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getThoughts } from '@/lib/content'
+import { instagramUrl } from '@/lib/links'
+
+const thoughts = await getThoughts()
+const { thoughts: handle } = site.instagram
+---
+
+<BaseLayout
+  title={`Mural de pensamentos | ${site.name}`}
+  description={`Pensamentos de MRRTT, publicados no @${handle}.`}
+  solidHeader
+>
+  <Section
+    class="mural"
+    tone="black"
+  >
+    <div class="heading">
+      <h1>Mural</h1>
+      <BaseButton
+        href="/"
+        variant="ghost"
+      >
+        Voltar para a home
+      </BaseButton>
+    </div>
+    <p>
+      Pensamentos de MRRTT, publicados no{' '}
+      <a
+        target="_blank"
+        rel="noopener"
+        href={instagramUrl(handle)}
+      >
+        @{handle}
+      </a>
+      . Toque em um para ler grande.
+    </p>
+    <ThoughtWall
+      thoughts={thoughts}
+      client:load
+    />
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.mural) {
+    --section-top: 130px;
+
+    min-height: 100vh;
+  }
+
+  .heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font: 600 clamp(54px, 12vw, 190px) / 0.92 var(--font-display);
+    letter-spacing: -0.012em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 620px) {
+    .heading {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+const letters = [...'Marretta']
+---
+
+<div
+  class="wordmark"
+  data-fit="0.97"
+  aria-hidden="true"
+>
+  {letters.map((letter) => (
+    <span>{letter}</span>
+  ))}
+</div>
+
+<style>
+  .wordmark {
+    display: flex;
+    justify-content: center;
+    height: 1em;
+    margin: clamp(40px, 6vw, 90px) calc(var(--gutter) * -1) 0;
+    font: 400 25vw/1.06 var(--font-impact);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  span {
+    display: inline-block;
+    background: radial-gradient(
+      42vw 34vw at var(--light-x, 50%) 40%,
+      #ff6a4d,
+      var(--color-accent) 38%,
+      #6d0a03 100%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+</style>
+
+<script>
+  import { fitText } from '@/scripts/fit-text'
+
+  const wordmark = document.querySelector<HTMLElement>('.wordmark')!
+  const letters = [...wordmark.querySelectorAll('span')]
+
+  fitText(wordmark)
+
+  // A luz segue o cursor por todo o rodapé, atravessando as letras.
+  wordmark.closest('footer')?.addEventListener('pointermove', (event) => {
+    for (const letter of letters)
+      letter.style.setProperty(
+        '--light-x',
+        `${event.clientX - letter.getBoundingClientRect().left}px`
+      )
+  })
+</script>

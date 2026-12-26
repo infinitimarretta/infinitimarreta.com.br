@@ -1,0 +1,32 @@
+# Valores e benefícios de exemplo, a confirmar com o CT.
+- id: iniciante
+  order: 1
+  name: Iniciante
+  price: 199
+  action: Começar por aqui
+  features:
+    - 4 aulas por semana
+    - Uma modalidade à escolha
+    - Acesso às instalações
+
+- id: evolucao
+  order: 2
+  name: Evolução
+  price: 399
+  action: Quero evoluir
+  featured: true
+  features:
+    - Aulas ilimitadas
+    - Todas as modalidades
+    - Preparação física
+    - Avaliação física mensal
+
+- id: competidor
+  order: 3
+  name: Competidor
+  price: 699
+  action: Quero competir
+  features:
+    - Tudo do Evolução
+    - Treino particular semanal
+    - Plano de treino para luta

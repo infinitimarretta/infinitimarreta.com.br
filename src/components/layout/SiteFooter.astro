@@ -1,0 +1,99 @@
+---
+import { site } from '@/config/site'
+import { instagramUrl, whatsappUrl } from '@/lib/links'
+import FooterWordmark from './FooterWordmark.astro'
+
+const external = { target: '_blank', rel: 'noopener' }
+---
+
+<footer id="contato">
+  <div class="container columns">
+    <div>
+      <b>Onde</b>
+      <p>
+        CT {site.name}
+        <br />
+        {site.address}
+      </p>
+    </div>
+    <div>
+      <b>Fale com a gente</b>
+      <a
+        href={whatsappUrl()}
+        {...external}
+      >
+        WhatsApp <span class="phone">{site.whatsapp.label}</span>
+      </a>
+      {Object.values(site.instagram).map((handle) => (
+        <a
+          href={instagramUrl(handle)}
+          {...external}
+        >
+          @{handle}
+        </a>
+      ))}
+    </div>
+    <div>
+      <b>Treino</b>
+      <a href="/#modalidades">Modalidades</a>
+      <a href="/#horarios">Horários</a>
+      <a href="/#planos">Planos</a>
+    </div>
+    <div>
+      <b>Casa</b>
+      <a href="/#sobre">Sobre</a>
+      <a href="/mural/">Mural</a>
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
+    </div>
+  </div>
+  <FooterWordmark />
+</footer>
+
+<style>
+  footer {
+    position: relative;
+    z-index: var(--layer-content);
+    padding: var(--space-section) var(--gutter) 0;
+    overflow: hidden;
+    background: var(--color-black);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    font-size: 15px;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  p,
+  a {
+    color: var(--color-muted);
+  }
+
+  a {
+    display: block;
+    padding: 5px 0;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  .phone {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 800px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

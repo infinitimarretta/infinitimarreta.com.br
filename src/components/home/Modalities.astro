@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets'
+import Section from '@/components/ui/Section.astro'
+import { getModalities, getSchedule } from '@/lib/content'
+import { summarize } from '@/lib/schedule'
+import ModalityPanels, { type ModalityPanel } from './ModalityPanels.vue'
+
+const days = await getSchedule()
+const panels: ModalityPanel[] = await Promise.all(
+  (await getModalities()).map(async ({ id, data }) => ({
+    id,
+    name: data.name,
+    description: data.description,
+    focus: data.focus,
+    image: (await getImage({ src: data.image, format: 'webp', quality: 85 })).src,
+    schedule: summarize(days, id)
+  }))
+)
+---
+
+<Section
+  id="modalidades"
+  tone="solid"
+  bleed
+>
+  <h2>Escolha sua luta</h2>
+  <ModalityPanels
+    panels={panels}
+    client:visible
+  />
+</Section>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-heading);
+    padding-inline: var(--gutter);
+  }
+</style>

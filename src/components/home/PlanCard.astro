@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import TrialButton from '@/components/trial/TrialButton.vue'
+
+type Props = CollectionEntry<'plans'>['data']
+
+const { name, price, features, action, featured } = Astro.props
+---
+
+<article class:list={{ featured }}>
+  <h3>{name}</h3>
+  <div class="price">
+    R$ {price}
+    <small>por mês</small>
+  </div>
+  <ul>
+    {features.map((feature) => (
+      <li>{feature}</li>
+    ))}
+  </ul>
+  <TrialButton variant={featured ? 'solid' : 'ghost'}>{action}</TrialButton>
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(24px, 2.6vw, 38px);
+    border-top: 6px solid #fff;
+    background: #151111f0;
+  }
+
+  .featured {
+    --button-bg: var(--color-bg);
+
+    padding-block: clamp(36px, 4.4vw, 64px);
+    background: var(--color-accent);
+  }
+
+  .price {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font: 600 clamp(60px, 6.6vw, 104px) / 0.95 var(--font-display);
+  }
+
+  small {
+    font: 400 16px var(--font-text);
+  }
+
+  li {
+    padding: 11px 0;
+    border-top: 1px solid var(--color-line);
+    font-size: 15px;
+  }
+</style>

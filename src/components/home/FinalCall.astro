@@ -1,0 +1,30 @@
+---
+import TrialButton from '@/components/trial/TrialButton.vue'
+import Section from '@/components/ui/Section.astro'
+---
+
+<Section class="final-call">
+  <div class="content">
+    <h2>Está pronto para evoluir?</h2>
+    <TrialButton size="lg">Agendar aula experimental</TrialButton>
+  </div>
+</Section>
+
+<style>
+  :global(.final-call) {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+  }
+
+  .content {
+    display: grid;
+    gap: 34px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(58px, 12.5vw, 210px);
+  }
+</style>

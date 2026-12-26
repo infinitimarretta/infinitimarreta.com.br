@@ -1,0 +1,35 @@
+/* Único lugar onde moram as cores, fontes e medidas da marca. */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0b0909;
+  --color-black: #000;
+  --color-ink: #fff;
+  --color-muted: #b9b1af;
+  --color-accent: #f4210f;
+  --color-accent-strong: #d41c0a;
+  --color-accent-deep: #a80f04;
+  --color-bone: #f3efec;
+  --color-veil: #ffffff1f;
+  --color-line: #ffffff40;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-impact: 'Anton', var(--font-display);
+  --font-text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+
+  --text-title: clamp(44px, 7.4vw, 124px);
+  --text-subtitle: clamp(26px, 2.6vw, 36px);
+
+  --gutter: max(5vw, 18px);
+  --container: 1320px;
+  --space-section: clamp(80px, 11vw, 160px);
+  --space-heading: clamp(28px, 4vw, 56px);
+  --gap: 14px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --layer-scene: 1;
+  --layer-content: 2;
+  --layer-header: 20;
+}

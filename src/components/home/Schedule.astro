@@ -1,0 +1,18 @@
+---
+import Section from '@/components/ui/Section.astro'
+import { getSchedule } from '@/lib/content'
+import ScheduleBoard from './ScheduleBoard.vue'
+
+const days = await getSchedule()
+---
+
+<Section
+  id="horarios"
+  tone="bone"
+>
+  <h2>Tem horário. Falta você.</h2>
+  <ScheduleBoard
+    days={days}
+    client:visible
+  />
+</Section>

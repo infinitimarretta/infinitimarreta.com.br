@@ -1,0 +1,106 @@
+---
+import Section from '@/components/ui/Section.astro'
+
+const pillars = [
+  {
+    title: 'Defesa pessoal',
+    text: 'Alavanca vence força. Você aprende a controlar uma situação de corpo a corpo.'
+  },
+  {
+    title: 'Corpo e mente',
+    text: 'Condicionamento de um lado, confiança do outro, menos estresse no fim do dia.'
+  },
+  {
+    title: 'Estilo de vida',
+    text: 'O treino puxa o sono, a comida e a rotina para o lugar certo.'
+  },
+  {
+    title: 'Superação',
+    text: 'Todo dia tem um problema novo no tatame. Você resolve ou volta amanhã.'
+  }
+]
+---
+
+<Section
+  id="sobre"
+  class="about"
+>
+  <div class="intro">
+    <h2>Muito mais que treino. Uma mentalidade.</h2>
+    <div class="text">
+      <p>
+        Três lados sustentam o triângulo: jiu-jitsu, vale tudo e boxe. No centro, um infinito em pé,
+        porque aqui ninguém termina de aprender.
+      </p>
+      <p>
+        Quem chega pela primeira vez divide o tatame com quem compete. O treino é o mesmo, a
+        cobrança também.
+      </p>
+    </div>
+  </div>
+  <ul>
+    {pillars.map(({ title, text }) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  :global(.about) {
+    background: linear-gradient(transparent, #0b090994 18%, #0b090994);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(36px, 8vw, 140px);
+    align-items: end;
+  }
+
+  .text p {
+    max-width: 34em;
+    font-size: clamp(17px, 1.35vw, 19px);
+  }
+
+  .text p + p {
+    margin-top: 1em;
+    color: var(--color-muted);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(20px, 3vw, 44px);
+    margin-top: clamp(46px, 12vw, 200px);
+  }
+
+  li {
+    padding-top: 18px;
+    border-top: 4px solid var(--color-accent);
+  }
+
+  li p {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

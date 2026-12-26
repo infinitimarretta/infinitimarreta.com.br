@@ -1,0 +1,40 @@
+---
+import ThoughtBento from '@/components/mural/ThoughtBento.vue'
+import Section from '@/components/ui/Section.astro'
+import { getThoughts } from '@/lib/content'
+
+/** Ordem dos blocos no bento: o primeiro é o destaque vermelho, o último é o claro. */
+const featured = [
+  'nao-ouca-muitas-vozes',
+  'sem-argumento',
+  'treinar-e-suportar',
+  'inveja',
+  'problema-do-humilde',
+  'timing'
+]
+
+const all = await getThoughts()
+const thoughts = featured.map((id) => {
+  const thought = all.find((item) => item.id === id)
+  if (!thought) throw new Error(`Pensamento "${id}" não existe em thoughts.yaml`)
+  return thought
+})
+---
+
+<Section
+  tone="black"
+  bleed
+>
+  <h2>Mural de pensamentos</h2>
+  <ThoughtBento
+    thoughts={thoughts}
+    client:visible
+  />
+</Section>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-heading);
+    padding-inline: var(--gutter);
+  }
+</style>

@@ -1,0 +1,244 @@
+---
+import TrialButton from '@/components/trial/TrialButton.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
+import BrandMark from '@/components/ui/BrandMark.vue'
+import { site } from '@/config/site'
+
+const [first, second] = site.name.split(' ')
+---
+
+{/* A cena 3D fica fixa atrás da página; aqui moram o texto real e a versão sem 3D. */}
+<canvas
+  id="scene"
+  aria-hidden="true"
+></canvas>
+
+<section
+  class="hero"
+  id="inicio"
+>
+  <h1 aria-label={site.name}>
+    <span
+      class="line first"
+      aria-hidden="true"
+    >
+      <b data-fit="0.9">{first}</b>
+    </span>
+    <span
+      class="line second"
+      aria-hidden="true"
+    >
+      <b data-fit="0.94">{second}</b>
+    </span>
+  </h1>
+  <div class="emblem">
+    <BrandMark />
+  </div>
+  <div
+    class="actions"
+    id="hero-actions"
+  >
+    <p>
+      Centro de treinamento de lutas.
+      <br />
+      Disciplina, técnica e evolução constante.
+    </p>
+    <div class="buttons">
+      <TrialButton>Agendar aula experimental</TrialButton>
+      <BaseButton
+        href="#modalidades"
+        variant="ghost"
+      >
+        Ver modalidades
+      </BaseButton>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startHero } from '@/scripts/hero'
+
+  startHero()
+</script>
+
+<style>
+  /*
+    Estados em <html>, controlados por scripts/hero.ts:
+    hero-pending → antes da marretada, hero-struck → título entra,
+    has-scene → o 3D desenha o título, no-scene → versão em HTML.
+  */
+  #scene {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-scene);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow-x: clip;
+  }
+
+  h1 {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font: 700 24vw/1 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .line {
+    position: absolute;
+    inset-inline: 0;
+    line-height: 0.86;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .first {
+    top: 21vh;
+  }
+
+  .second {
+    bottom: max(15vh, 124px);
+    z-index: 2;
+  }
+
+  b {
+    display: inline-block;
+    font-weight: 700;
+  }
+
+  .emblem {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    z-index: 1;
+    display: none;
+    width: min(66vw, 56vh);
+    transform: translate(-50%, -50%);
+  }
+
+  .actions {
+    position: absolute;
+    inset: auto var(--gutter) clamp(28px, 5vh, 52px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+  }
+
+  .actions p {
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.5;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  :global(.hero-pending) b {
+    opacity: 0;
+  }
+
+  :global(.hero-struck) b {
+    animation: slam 0.5s cubic-bezier(0.1, 0.9, 0.2, 1) both;
+  }
+
+  :global(.hero-struck) .second b {
+    animation-delay: 0.1s;
+  }
+
+  :global(.has-scene) b {
+    visibility: hidden;
+  }
+
+  :global(.no-scene) .emblem {
+    display: block;
+  }
+
+  @keyframes slam {
+    from {
+      opacity: 0;
+      transform: scale(1.7) rotate(-2deg);
+    }
+  }
+
+  @media (min-aspect-ratio: 11/10) {
+    :global(.no-scene) .line {
+      left: var(--gutter);
+      text-align: left;
+    }
+
+    :global(.no-scene) .first {
+      top: auto;
+      bottom: calc(max(15vh, 124px) + 21vh);
+    }
+
+    :global(.no-scene) .emblem {
+      top: 47%;
+      left: 77%;
+      width: min(37vw, 62vh);
+    }
+  }
+
+  @media (max-aspect-ratio: 11/10) {
+    h1 {
+      font-size: 25vw;
+    }
+
+    .first {
+      top: 12vh;
+    }
+
+    .second {
+      bottom: 226px;
+    }
+
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+
+    .buttons {
+      flex-wrap: nowrap;
+    }
+
+    .buttons > :global(*) {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Luz vermelha atrás do emblema; a cena informa a posição em --glow-x. */
+  body:has(#scene) {
+    background:
+      radial-gradient(
+          90vw 80vh at var(--glow-x, 50%) 38vh,
+          #5a0d06 0,
+          #23090680 45%,
+          transparent 75%
+        )
+        no-repeat,
+      var(--color-bg);
+  }
+
+  @media (min-aspect-ratio: 11/10) {
+    .no-scene body {
+      --glow-x: 77%;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import About from '@/components/home/About.astro'
+import BeltPath from '@/components/home/BeltPath.astro'
+import FinalCall from '@/components/home/FinalCall.astro'
+import Hero from '@/components/home/Hero.astro'
+import Modalities from '@/components/home/Modalities.astro'
+import Plans from '@/components/home/Plans.astro'
+import Professors from '@/components/home/Professors.astro'
+import Schedule from '@/components/home/Schedule.astro'
+import Slogan from '@/components/home/Slogan.astro'
+import Thoughts from '@/components/home/Thoughts.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+---
+
+<BaseLayout>
+  {/* Esconde o título até a marretada, mas só quando há JavaScript para revelá-lo. */}
+  <script
+    is:inline
+    slot="head"
+  >
+    document.documentElement.classList.add('hero-pending')
+  </script>
+  <Hero />
+  <About />
+  <Slogan />
+  <Modalities />
+  <BeltPath />
+  <Schedule />
+  <Professors />
+  <Plans />
+  <Thoughts />
+  <FinalCall />
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import Section from '@/components/ui/Section.astro'
+import { getProfessors } from '@/lib/content'
+import ProfessorCard from './ProfessorCard.astro'
+
+const professors = await getProfessors()
+---
+
+<Section
+  id="professores"
+  tone="solid"
+>
+  <h2>Quem segura a manopla</h2>
+  <div class="grid">
+    {professors.map(({ data }) => (
+      <ProfessorCard {...data} />
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: var(--gap);
+    margin-top: var(--space-heading);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
