@@ -1,5 +1,5 @@
 ---
-name: Jonathan Borcello
+name: Jonathan Borcelli
 order: 2
 role: Professor de judô, faixa marrom.
 instagram: borcellij
