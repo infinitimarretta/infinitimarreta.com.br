@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # versões de teste do protótipo, só na máquina
 prototipo/
+
+# editor
+.vscode/
