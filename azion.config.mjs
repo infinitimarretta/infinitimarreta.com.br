@@ -169,7 +169,12 @@ export default {
       bindings: [
         {
           environment: 'Production',
-          deployment: 'infiniti-marretta'
+          deployment: 'infiniti-marretta',
+          domains: [
+            { domain: 'infiniti-marretta.azion.run', certificate: null },
+            { domain: 'infinitimarretta.com.br', certificate: 185329 },
+            { domain: 'www.infinitimarretta.com.br', certificate: 185331 }
+          ]
         }
       ]
     }
