@@ -2,7 +2,7 @@
 - id: iniciante
   order: 1
   name: Iniciante
-  price: 199
+  price: 249
   action: Começar por aqui
   features:
     - 4 aulas por semana
@@ -19,7 +19,6 @@
     - Aulas ilimitadas
     - Todas as modalidades
     - Preparação física
-    - Avaliação física mensal
 
 - id: competidor
   order: 3
@@ -28,5 +27,5 @@
   action: Quero competir
   features:
     - Tudo do Evolução
-    - Treino particular semanal
+    - Treinos preparatórios
     - Plano de treino para luta
