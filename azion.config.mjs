@@ -26,7 +26,7 @@ export default {
   storage: [
     {
       name: 'infiniti-marretta',
-      prefix: '20261226215154',
+      prefix: '20261226231505',
       dir: './dist',
       workloadsAccess: 'read_only'
     }
@@ -37,7 +37,7 @@ export default {
       type: 'storage',
       attributes: {
         bucket: 'infiniti-marretta',
-        prefix: '20261226215154'
+        prefix: '20261226231505'
       }
     }
   ],

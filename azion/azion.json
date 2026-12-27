@@ -3,7 +3,7 @@
   "bucket": "infiniti-marretta",
   "preset": "astro",
   "env": "production",
-  "prefix": "20261226215154",
+  "prefix": "20261226231505",
   "rotate-prefix": true,
   "not-first-run": true,
   "environments": [
@@ -19,7 +19,7 @@
       "name": "infiniti-marretta",
       "policy": "single_version",
       "release": {
-        "id": "AFQAH5AS",
+        "id": "APHI1YRI",
         "state": "ready",
         "activated": true
       }
@@ -29,7 +29,7 @@
     {
       "id": 1798338059,
       "name": "infiniti-marretta",
-      "url": "https://infiniti-marretta.azion.run",
+      "url": "https://infinitimarretta.azion.run",
       "workload_domain_url": "https://qbg5kc4z7u8.zone.azionedge.net"
     }
   ],
@@ -37,7 +37,7 @@
     {
       "id": 1798335351,
       "name": "infiniti-marretta",
-      "version-id": "ANSPBTN8",
+      "version-id": "AIXYKN6M",
       "version-state": "ready"
     }
   ],
@@ -45,7 +45,7 @@
     {
       "id": 246417,
       "name": "infiniti-marretta",
-      "version-id": "AHD77XKY",
+      "version-id": "AXL6AOYG",
       "version-state": "ready"
     }
   ]
