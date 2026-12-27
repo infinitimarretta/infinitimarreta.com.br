@@ -1,0 +1,79 @@
+name: Deploy Production www.infinitimarretta.com.br
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+env:
+  HUSKY: 0
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment: production
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Azion CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(gh release view --repo aziontech/azion --json tagName --jq .tagName)"
+          arch="$(dpkg --print-architecture)"
+          pkg="azion_${tag}_linux_${arch}.deb"
+          sums="azion_v${tag}_checksum"
+          dir="$(mktemp -d)"
+          gh release download "$tag" --repo aziontech/azion --dir "$dir" --pattern "$pkg" --pattern "$sums"
+          cd "$dir"
+          grep -E "^[0-9a-f]{64}  ${pkg}\$" "$sums" | sha256sum --check --strict -
+          sudo apt-get install -y "./${pkg}"
+
+      - name: Configure token
+        env:
+          AZION_TOKEN: ${{ secrets.AZION_TOKEN }}
+        run: |
+          azion -t "$AZION_TOKEN"
+          azion whoami
+
+      - name: Azion Build
+        run: |
+          azion build
+
+      - name: Azion Deploy
+        run: |
+          azion deploy --local --debug
+
+      # - name: Commit Azion files
+      #   run: |
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #     git add azion/azion.json azion.config.* || true
+      #     # Commit only if there are staged changes
+      #     if git diff --cached --quiet; then
+      #       echo "No Azion changes to commit. Skipping push."
+      #     else
+      #       git commit -m "chore: update azion files"
+      #       # Rebase in case remote has new commits, then push
+      #       git pull --rebase origin ${{ inputs.branch }}
+      #       git push
+      #     fi

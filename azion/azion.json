@@ -1,0 +1,52 @@
+{
+  "name": "infiniti-marretta",
+  "bucket": "infiniti-marretta",
+  "preset": "astro",
+  "env": "production",
+  "prefix": "20261226215154",
+  "rotate-prefix": true,
+  "not-first-run": true,
+  "environments": [
+    {
+      "id": 2176,
+      "name": "Production",
+      "policy": "single_version"
+    }
+  ],
+  "deployments": [
+    {
+      "id": 3038,
+      "name": "infiniti-marretta",
+      "policy": "single_version",
+      "release": {
+        "id": "AFQAH5AS",
+        "state": "ready",
+        "activated": true
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "id": 1798338059,
+      "name": "infiniti-marretta",
+      "url": "https://infiniti-marretta.azion.run",
+      "workload_domain_url": "https://qbg5kc4z7u8.zone.azionedge.net"
+    }
+  ],
+  "applications": [
+    {
+      "id": 1798335351,
+      "name": "infiniti-marretta",
+      "version-id": "ANSPBTN8",
+      "version-state": "ready"
+    }
+  ],
+  "connectors": [
+    {
+      "id": 246417,
+      "name": "infiniti-marretta",
+      "version-id": "AHD77XKY",
+      "version-state": "ready"
+    }
+  ]
+}

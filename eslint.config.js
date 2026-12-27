@@ -7,7 +7,7 @@ import globals from 'globals'
 import ts from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['dist/', '.astro/', 'prototipo/']),
+  globalIgnores(['dist/', '.astro/', '.edge/', 'azion/', 'prototipo/']),
   js.configs.recommended,
   ts.configs.recommended,
   vue.configs['flat/recommended'],
