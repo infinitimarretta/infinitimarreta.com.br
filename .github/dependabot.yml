@@ -4,9 +4,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     commit-message:
-      prefix: chore
+      prefix: build
     groups:
       npm-minor-patch:
         update-types:
@@ -20,6 +20,6 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     commit-message:
       prefix: ci
