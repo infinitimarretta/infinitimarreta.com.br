@@ -51,9 +51,7 @@ jobs:
       - name: Configure token
         env:
           AZION_TOKEN: ${{ secrets.AZION_TOKEN }}
-        run: |
-          azion -t "$AZION_TOKEN"
-          azion whoami
+        run: azion -t "$AZION_TOKEN"
 
       - name: Azion Build
         run: |
